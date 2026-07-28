@@ -1,6 +1,6 @@
 # ScoutSettle submission package
 
-Status: Draft — URLs and authenticated portal fields pending release authorization.
+Status: Released — authenticated portal fields and final submission pending wallet login.
 
 ## Title
 
@@ -46,9 +46,9 @@ The reviewer supplies only the goal and spending limit. The buyer independently 
 
 ## Required links
 
-- Public demo: PENDING
-- Public source: PENDING
-- Demo video: PENDING
+- Public demo: https://zackben1git.github.io/scoutsettle/
+- Public source: https://github.com/zackben1git/scoutsettle
+- Demo video: not yet recorded; use the reproducible live demo unless the portal requires media
 
 ## Build path
 

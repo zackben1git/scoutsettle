@@ -19,7 +19,7 @@
 | T07 | Implement paid weather fulfillment and retry without re-charge | T05,T06 | retry/idempotency tests + live result | Complete |
 | T08 | Build reviewer UI, health panel, audit timeline, receipt export, and reload lock | T02-T07 | component, journal, and export tests | Complete |
 | T09 | Run full automated and live acceptance | T08 | ACCEPTANCE statuses and evidence | Complete locally |
-| T10 | Prepare public repository, Pages deployment, demo media, and submission copy | T09 | public URLs and reviewer instructions | Release package prepared; public URLs/media pending authorization |
+| T10 | Prepare public repository, Pages deployment, demo media, and submission copy | T09 | public URLs and reviewer instructions | Complete; video only if portal requires it |
 | T11 | Connect Sphere wallet and submit through portal | T10, release authorization, user login/signature | submission confirmation | Pending |
 
 ## Deferred work

@@ -1,8 +1,8 @@
 # Product status
 
 Updated: 2026-07-28
-Current state: RELEASE_READY
-Current version: 0.1.0-release-candidate
+Current state: RELEASED
+Current version: 0.1.0
 
 ## Product summary
 
@@ -46,8 +46,10 @@ Current version: 0.1.0-release-candidate
 - [x] Automated suite, lint, typecheck, build, dependency audit, and secret scan pass
 - [x] Clean-checkout reproduction complete
 - [x] Forced nametag-collision and live mid-transfer reload safety evidence complete
-- [ ] Public release explicitly authorized
+- [x] Public release explicitly authorized
+- [x] Public repository, CI, and GitHub Pages deployment live
+- [ ] Authenticated Sphere Developer Portal submission complete
 
 ## Next action
 
-Request explicit authorization for public repository creation, first commit/push, GitHub Pages deployment, and authenticated portal submission.
+Connect the user's Sphere wallet, confirm the portal's exact fields/deadline, and submit the released project.

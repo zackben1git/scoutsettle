@@ -2,6 +2,9 @@
 
 ScoutSettle is an original Unicity Testnet v2 demonstration of autonomous machine-to-machine commerce.
 
+- Live demo: https://zackben1git.github.io/scoutsettle/
+- Source: https://github.com/zackben1git/scoutsettle
+
 A reviewer gives a buyer agent one goal and one budget. The buyer then discovers a signed weather-service intent, evaluates provider identity and price, sends a structured order, validates a durable payment request, pays exactly once, and receives a weather result from the provider agent without per-step human clicks.
 
 ## Why this is agentic
@@ -47,6 +50,8 @@ pnpm dev
 ```
 
 Open the displayed local URL. The default `0.02 UCT` budget permits the provider's `0.01 UCT` price. Set a budget below `0.01` to verify the no-payment rejection path.
+
+The demo depends on live Testnet services. If Market intent publication reports `Failed to fetch`, the run stops before ordering or payment; wait briefly and start a new run rather than treating the failed attempt as paid.
 
 No wallet extension, real token, paid server, database, or model API is required. Test UCT is self-minted through the official Testnet v2 token engine.
 

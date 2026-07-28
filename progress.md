@@ -50,3 +50,8 @@
 - The first identity-refactor live attempt hit a transient Market API `Failed to fetch` and stopped safely before intent/order/payment. One bounded retry then completed in about 47 seconds with one landed transfer and authenticated weather result.
 - Performed a controlled page reload during settlement. The restored UI disabled fresh runs, retained the same order/payment-request IDs, and `resumeOpenIntents()` resumed the original SDK intent. Provider paid status remained unconfirmed, so the app correctly stayed at `Needs reconciliation` and never called a fresh payment.
 - Local acceptance is complete. Advanced to RELEASE_READY; public GitHub repository, Pages deployment, and authenticated portal submission remain behind explicit release authorization.
+- User explicitly approved release.
+- Created public repository `zackben1git/scoutsettle`, committed `94e6556`, and pushed `main`.
+- GitHub CI passed. The first Pages run raced repository enablement and failed at `configure-pages`; enabled Pages for Actions and reran successfully.
+- Verified the public page at `https://zackben1git.github.io/scoutsettle/` renders the complete reviewer UI. A full public-origin run later stopped safely before payment on a transient Market API fetch failure.
+- Advanced to RELEASED. Authenticated Sphere Developer Portal submission remains.

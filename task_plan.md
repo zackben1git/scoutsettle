@@ -6,8 +6,8 @@ Design, build, validate, deploy, and prepare a submission-ready original Unicity
 
 ## Current state
 
-- Product lifecycle: RELEASE_READY
-- Delivery phase: Phase 9 awaiting release authorization
+- Product lifecycle: RELEASED
+- Delivery phase: Phase 10 authenticated submission pending
 - All mandatory pre-build approvals are recorded. External publication remains a separate release gate.
 
 ## Phases
@@ -22,7 +22,7 @@ Design, build, validate, deploy, and prepare a submission-ready original Unicity
 | 6. Vertical slice | Complete one autonomous service discovery, payment, delivery, and settlement flow | Complete |
 | 7. Product completion | Add recovery paths, UI, documentation, and reviewer setup | Complete |
 | 8. Acceptance | Run automated and manual acceptance against Testnet v2 | Complete locally |
-| 9. Release preparation | Deploy public demo and prepare submission text and evidence | Prepared locally; external actions pending authorization |
+| 9. Release preparation | Deploy public demo and prepare submission text and evidence | Complete |
 | 10. External submission | Submit after any required user login, wallet signature, or public-release authorization | Pending |
 
 ## Completion criteria
@@ -68,3 +68,5 @@ Design, build, validate, deploy, and prepare a submission-ready original Unicity
 | Direct recursive removal of the validated temporary clean-room checkout was rejected by the command safety layer | 1 | Move the exact temporary directory to the user's Trash as a recoverable cleanup |
 | Original local dev server stopped before the final identity-refactor live run; the stale browser tab entered a browser-generated data URL that blocked further navigation | 2 | Started a fresh Vite server on port 5174 and opened a new in-app browser tab |
 | First final live attempt hit a transient Market API `Failed to fetch` before intent creation | 1 | Confirmed safe pre-payment failure, then performed one bounded manual retry that completed the full flow |
+| First Pages workflow started before the newly created repository had Pages enabled | 1 | Enabled Pages with GitHub Actions and reran the same workflow successfully; no code fix was required |
+| First full run from the public Pages origin hit a transient Market API `Failed to fetch` | 1 | Verified safe pre-payment stop; retained manual retry semantics to avoid ambiguous duplicate intent publication |
