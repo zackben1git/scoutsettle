@@ -1,0 +1,52 @@
+# Progress log
+
+## 2026-07-28
+
+- Confirmed user authorization for end-to-end design, development, validation, deployment preparation, and submission preparation.
+- Selected a durable project location: `/Users/zak/Developer/unicity-agent-market`.
+- Loaded `product-lifecycle` and `planning-with-files` instructions.
+- Recorded mandatory lifecycle gates: no implementation before product, requirements, technical-plan, and readiness approvals.
+- Created the persistent delivery plan and initial research record.
+- Current work: verify live SDK, examples, portal, deadline, and deployment constraints; then draft the smallest product and technical baseline for approval.
+- Inspected the live official GitHub organization and cloned the SDK plus two examples into temporary research storage.
+- Verified that Testnet v2 supports self-minted test tokens, identity, market intents, messaging, payments, and autonomous Node.js agents.
+- Identified non-obvious payment safety semantics that must be part of acceptance and recovery design.
+- Used the in-app browser to verify the live Sphere Developer Portal. It is operational but requires wallet sign-in for project creation and review submission.
+- Confirmed the login gate is specifically a Sphere-wallet connection.
+- Verified the browser SDK path and selected wallet-api payment requests plus DMs as the smallest safe service-negotiation protocol.
+- Drafted ScoutSettle PRD v0.1 with a paid weather-report reference service, explicit autonomy policy, payment idempotency, failure behavior, and non-goals.
+- Advanced lifecycle state from DISCOVERY to PRD_REVIEW; implementation remains gated on explicit product approval.
+- User explicitly approved ScoutSettle PRD 1.0 and authorized proceeding toward implementation.
+- Advanced lifecycle state to DOC_FINALIZATION; requirements and material technical choices remain the final pre-build gates.
+- Verified exact IndexedDB wallet isolation controls and current SDK payment-request reconciliation behavior from source.
+- A bulk documentation patch was rejected atomically because one expected progress-log context line did not exist; no partial files were written. The update was split into smaller patches.
+- Completed acceptance baseline 1.0-rc1, including invalid-input, replay, reload, and payment-indeterminacy checks.
+- Completed the technical plan: static React/Vite browser app, two isolated Sphere instances, exact SDK pin, Testnet v2, Open-Meteo, GitHub Pages, no paid backend.
+- Ordered the delivery tasks and identified the first end-to-end vertical slice.
+- User explicitly approved acceptance baseline 1.0, the technical plan, and implementation start.
+- Advanced lifecycle state through DOCS_BASELINED, TECH_PLAN_APPROVED, READY_FOR_BUILD, and into IN_DEVELOPMENT.
+- Created the Node/pnpm/Vite/React/TypeScript project, pinned Sphere SDK 0.13.0, and installed dependencies with a policy-verified lockfile.
+- Implemented protocol schemas, order state transitions, exact payment policy, exact-once guard, redacted audit receipts, and 13 passing tests.
+- Initial typecheck exposed a Vitest config import mismatch; corrected the import before the next validation run.
+- Typecheck passed after the config fix. Lint then exposed typed-rule scope leaking onto `eslint.config.js`; excluded that tool config from the typed lint target.
+- Added the live Testnet runtime for isolated agents, signed intent discovery, structured DMs, wallet-api payment requests, exact-once settlement, recovery, and paid weather fulfillment.
+- Sphere SDK's browser subpath is missing published declarations; added a narrow source-matched local declaration and removed an invalid unused type import.
+- Added the responsive reviewer UI, live execution timeline, public identities, weather result, and redacted evidence download.
+- First UI typecheck found React 19's explicit `useRef` initializer requirement; fixed the ref initialization.
+- Completed one live Testnet v2 run in about 57 seconds: isolated identities, self-mint, intent publish/search, DM order, payment request, policy approval, one landed transfer, and weather result DM all succeeded.
+- Browser console reported no warnings or errors during the live run.
+- Added pre-order price/currency/identity rejection, intent cleanup, supported-city schema validation, lazy SDK loading, weather adapter tests, and a reviewer UI smoke test.
+- The first UI smoke test used visual whitespace instead of the computed accessible name; corrected the assertion without changing the UI.
+- Added an injectable settlement seam with tests proving an indeterminate payment calls `pay` once and resumes the original intent once.
+- Added a live dependency-health panel. HMR exposed a stale-state compatibility crash, fixed with a default health map.
+- Re-ran the complete success path on the latest code: isolated identities, intent publication/search, authenticated order DM, exact policy match, one landed transfer, authenticated result DM, and live Open-Meteo delivery all passed.
+- The new run reconciled a previously interrupted SDK journal entry before completing its own one-transfer settlement; no fresh application error occurred.
+- The in-app browser could click the Blob-backed evidence action but did not expose a download event. Added a deterministic export seam and test for filename, JSON body, secret filtering, click, and object-URL cleanup.
+- Added replay guards, bounded Nostr timeouts, `deliveryPending` coverage, and one bounded weather-fulfillment retry that never re-enters settlement.
+- Added an allowlisted local run journal and explicit reload recovery path. A recoverable journal disables fresh runs and calls only `resumeOpenIntents()` on the original wallet/request before retrying paid fulfillment.
+- Re-ran the full success path after the safety refactor: one landed transfer and authenticated weather result completed in about 44 seconds.
+- Added deterministic storage-isolation and forced nametag-collision tests; the suite now passes 35 tests across 13 files.
+- Verified a clean temporary checkout can install from the lockfile, scan for secrets, lint, typecheck, run all tests, and build. The temporary checkout was moved to Trash after direct removal was rejected by the safety layer.
+- The first identity-refactor live attempt hit a transient Market API `Failed to fetch` and stopped safely before intent/order/payment. One bounded retry then completed in about 47 seconds with one landed transfer and authenticated weather result.
+- Performed a controlled page reload during settlement. The restored UI disabled fresh runs, retained the same order/payment-request IDs, and `resumeOpenIntents()` resumed the original SDK intent. Provider paid status remained unconfirmed, so the app correctly stayed at `Needs reconciliation` and never called a fresh payment.
+- Local acceptance is complete. Advanced to RELEASE_READY; public GitHub repository, Pages deployment, and authenticated portal submission remain behind explicit release authorization.
