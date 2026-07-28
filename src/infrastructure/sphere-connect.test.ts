@@ -72,6 +72,21 @@ describe('SphereViewerConnection', () => {
     expect(localStorage.getItem('scoutsettle:sphere-connect-session')).toBe('session-1');
   });
 
+  it('does not open a popup during page-load auto-connect', async () => {
+    localStorage.setItem('scoutsettle:sphere-connect-session', 'existing-session');
+    const gateway = vi.fn(() => Promise.resolve(fakeConnection().result));
+    const viewer = new SphereViewerConnection(() => undefined, {
+      connect: gateway,
+      detect: () => 'popup',
+      storage: localStorage,
+    });
+
+    await viewer.autoConnect();
+
+    expect(gateway).not.toHaveBeenCalled();
+    expect(viewer.current).toEqual({ status: 'disconnected' });
+  });
+
   it('updates identity, preserves the session while locked, and resumes on unlock', async () => {
     const fake = fakeConnection();
     const states: SphereViewerState[] = [];

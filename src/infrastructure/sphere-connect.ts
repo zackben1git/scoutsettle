@@ -81,8 +81,7 @@ export class SphereViewerConnection {
   }
 
   async autoConnect(): Promise<void> {
-    const resumeSessionId = this.storage.getItem(SESSION_KEY) ?? undefined;
-    if (this.detect() === 'popup' && !resumeSessionId) return;
+    if (this.detect() === 'popup') return;
     await this.open(true);
   }
 
