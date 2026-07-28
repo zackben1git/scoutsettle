@@ -1,8 +1,8 @@
 # Product status
 
 Updated: 2026-07-28
-Current state: SUBMITTED — CORRECTIVE RELEASE IN PROGRESS
-Current version: 0.1.1 candidate
+Current state: SUBMITTED — AWAITING PORTAL REVIEW
+Current version: 0.1.1
 
 ## Product summary
 
@@ -50,8 +50,8 @@ Current version: 0.1.1 candidate
 - [x] Public release explicitly authorized
 - [x] Public repository, CI, and GitHub Pages deployment live
 - [x] Authenticated Sphere Developer Portal submission complete
-- [ ] Corrective Sphere Connect/branding release deployed and reflected in the submitted project
+- [x] Corrective Sphere Connect/branding release deployed and reflected in the submitted project
 
 ## Next action
 
-Deploy the corrective build, smoke-test Sphere Connect on the public origin, and add logo/banner/screenshot metadata to the submitted portal project.
+Wait for portal review. Screenshots and video remain optional media enhancements; required integration, public URLs, logo, and banner are complete.

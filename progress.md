@@ -59,3 +59,7 @@
 - Audited the checked criteria against the released source and found three concrete gaps: no Sphere Connect, no wallet identity/lock lifecycle handling, and empty logo/banner metadata.
 - User authorized a bounded correction. Added official `autoConnect` with only `identity:read`, isolated it from autonomous agent wallets, and covered identity change, wallet lock/unlock, and disconnect behavior with tests.
 - Generated project-specific logo and banner assets and normalized them to 1024×1024 and 1920×640 for portal use.
+- Published and merged the correction through PRs #1 and #2. Both CI and GitHub Pages deployments passed.
+- Public HTTPS smoke passed: Sphere showed only the always-granted `View identity` scope, connected `@zakkk`, and the app displayed that identity without routing it into autonomous payments.
+- Found and fixed a popup transport reload edge where a still-open named popup could withhold a second host-ready message; extension/iframe retain silent auto-connect while popup reloads return immediately to the explicit connect control.
+- Saved the public logo and banner URLs in portal project `6a687c95438e406d87097908`; both reload as `Uploaded` while the project remains under review. Optional screenshot upload is still empty because the locked Mac blocked the native file-picker fallback.

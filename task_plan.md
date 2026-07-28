@@ -7,8 +7,8 @@ Design, build, validate, deploy, and prepare a submission-ready original Unicity
 ## Current state
 
 - Product lifecycle: RELEASED
-- Delivery phase: Phase 11 submitted-project correction
-- Submission is under review; the current bounded correction covers the audited Sphere Connect and branding gaps.
+- Delivery phase: Phase 11 complete; portal review pending
+- Submission is under review. The audited Sphere Connect, wallet lifecycle, and branding gaps are corrected and deployed.
 
 ## Phases
 
@@ -24,7 +24,7 @@ Design, build, validate, deploy, and prepare a submission-ready original Unicity
 | 8. Acceptance | Run automated and manual acceptance against Testnet v2 | Complete locally |
 | 9. Release preparation | Deploy public demo and prepare submission text and evidence | Complete |
 | 10. External submission | Submit after any required user login, wallet signature, or public-release authorization | Complete; under review |
-| 11. Corrective release | Add Sphere Connect, branding/media, deploy, smoke-test, and update portal metadata | In progress |
+| 11. Corrective release | Add Sphere Connect, branding, deploy, smoke-test, and update portal metadata | Complete |
 
 ## Completion criteria
 

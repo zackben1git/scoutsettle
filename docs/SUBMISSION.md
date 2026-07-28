@@ -1,6 +1,6 @@
 # ScoutSettle submission package
 
-Status: Submitted and awaiting review; corrective Sphere Connect and branding update in progress.
+Status: Submitted and awaiting review; corrective Sphere Connect and branding update deployed and saved to the portal.
 
 ## Title
 
@@ -70,7 +70,8 @@ No for the MVP. It is intentionally deferred until the core submission is accept
 
 ## Evidence summary
 
-- Automated: 35 tests across 13 files, strict lint, typecheck, secret scan, dependency audit, clean-checkout reproduction, and production build pass as of 2026-07-28.
+- Automated: 39 tests across 14 files, strict lint, typecheck, secret scan, dependency audit, clean-checkout reproduction, and production build pass as of 2026-07-28.
+- Viewer wallet: public HTTPS connection approved with only `View identity`, displayed `@zakkk`, and remained separate from the buyer/provider payment runtimes.
 - Live success: the final post-refactor run completed one landed transfer and authenticated result delivery in about 47 seconds.
 - Live rejection: below-price budget rejected before payment.
 - Live recovery: a mid-settlement reload restored the original request, disabled fresh payment, called only original-intent recovery, and surfaced unresolved status when confirmation remained pending.

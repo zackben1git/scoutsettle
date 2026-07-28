@@ -2,7 +2,7 @@
 
 Status: Approved
 Baseline version: 1.0
-Execution status: LOCAL ACCEPTANCE COMPLETE — RELEASE PENDING
+Execution status: RELEASED — PORTAL REVIEW PENDING
 
 ## User-flow acceptance
 
@@ -45,7 +45,7 @@ Then no second payment request, payment, weather fetch, or result record is crea
 | FR-09 | Audit timeline | receipt schema and UI smoke tests | reviewer inspected all ten final transitions | PASS |
 | FR-10 | Export receipt | Blob, filename, click, cleanup, schema, and redaction tests | browser button smoke passed; browser harness does not expose Blob download events | PASS |
 | FR-11 | Health and failures | timeout, malformed dependency, and UI smoke tests | five dependency labels visible; error paths are actionable | PASS |
-| FR-12 | Viewer Sphere Connect | identity-only permission and lifecycle adapter tests | extension/popup smoke after deployment | LOCAL PASS; PUBLIC CHECK PENDING |
+| FR-12 | Viewer Sphere Connect | identity-only permission and lifecycle adapter tests | public popup approval exposed only `View identity`; connected as `@zakkk`; popup reload guard verified | PASS |
 
 ## Boundary and failure cases
 
