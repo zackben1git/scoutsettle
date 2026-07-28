@@ -1,6 +1,6 @@
 # ScoutSettle submission package
 
-Status: Released — authenticated portal fields and final submission pending wallet login.
+Status: Submitted and awaiting review; corrective Sphere Connect and branding update in progress.
 
 ## Title
 
@@ -37,12 +37,13 @@ The reviewer supplies only the goal and spending limit. The buyer independently 
 ## Reviewer steps
 
 1. Open the public demo URL.
-2. Keep Singapore and the default `0.02 UCT` budget.
-3. Press `Run autonomous purchase` once.
-4. Watch the execution timeline reach `Completed` in about one minute.
-5. Inspect the public intent, message, payment-request, transfer, and result identifiers.
-6. Download the redacted JSON evidence receipt.
-7. Set budget to `0.005 UCT` and run again to verify the safe no-payment rejection path.
+2. Optionally press `Connect Sphere`; the app requests only public identity access and does not use the viewer wallet for payment.
+3. Keep Singapore and the default `0.02 UCT` budget.
+4. Press `Run autonomous purchase` once.
+5. Watch the execution timeline reach `Completed` in about one minute.
+6. Inspect the public intent, message, payment-request, transfer, and result identifiers.
+7. Download the redacted JSON evidence receipt.
+8. Set budget to `0.005 UCT` and run again to verify the safe no-payment rejection path.
 
 ## Required links
 
@@ -55,6 +56,7 @@ The reviewer supplies only the goal and spending limit. The buyer independently 
 - Browser application: React, Vite, TypeScript
 - SDK: `@unicitylabs/sphere-sdk@0.13.0`
 - Network: Unicity Testnet v2 only
+- Viewer integration: official Sphere Connect `autoConnect`, `identity:read` only
 - External service: Open-Meteo current weather
 - Hosting: static GitHub Pages
 

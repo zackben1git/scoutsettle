@@ -54,6 +54,8 @@ Why this is a strong fit:
 - Project-specific reward tokens are explicitly described as separate from Unicity XP.
 - No exact four-week campaign closing timestamp or builder-entry submission fields are visible before authentication.
 - Login page states that authentication requires connecting a Sphere wallet; no email/password path is offered publicly.
+- Authenticated review checklist requires official Sphere Connect usage, least privilege, intent-mediated sensitive operations, correct `identity:changed`/`wallet:locked` behavior, reachable URLs, complete branding, and truthful metadata.
+- Project `6a687c95438e406d87097908` is submitted and awaiting review. Its initial portal metadata had no logo, banner, screenshot, or video.
 
 ## Product-shape feasibility
 

@@ -45,6 +45,8 @@ The browser process is shared only for demonstration and UI. Each agent has a di
 - Reviewer input for city and maximum budget.
 - Health, identities, balances, current state, audit timeline, and receipt export.
 - No direct payment button in the primary flow.
+- Identity-only Sphere Connect control using official `autoConnect`; it requests no balance, token, signing, transfer, messaging, or payment permission.
+- Connected viewer identity is presentation/session state only and is never injected into buyer/provider runtimes.
 
 ### Buyer agent
 
@@ -164,7 +166,7 @@ Protocol envelopes use runtime validation and contain `kind`, `version`, `orderI
 
 - Persistent Node.js provider: more realistic, but requires paid/fragile hosting and secret deployment; rejected for MVP.
 - Custom backend/database: unnecessary for a reproducible demonstration; rejected.
-- Sphere browser extension integration: introduces reviewer setup and wallet approval clicks that weaken the autonomous primary flow; rejected for MVP.
+- Using the viewer's Sphere wallet for agent payments: would add approval clicks and weaken the autonomous primary flow; rejected. Identity-only Sphere Connect is included separately for portal compliance.
 - Experimental accounting invoices: richer semantics but larger and explicitly experimental; wallet-api payment requests are smaller and safer.
 - AstridOS first: optional 500 XP is not worth risking the core submission; deferred until live acceptance passes.
 - LLM buyer: variable cost and prompt-injection surface are unnecessary for a deterministic policy demo; rejected.
