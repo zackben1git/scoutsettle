@@ -21,6 +21,8 @@ The human chooses the destination and maximum budget, then starts the run once. 
 
 The UI exposes every transition and public network identifier in an audit timeline. The generated evidence receipt excludes wallet secrets.
 
+The header also supports Sphere Connect for the reviewer's public identity. It requests only `identity:read`, silently resumes an approved session when the browser transport permits it, and reacts to wallet lock, unlock, disconnect, and active-identity changes. This viewer connection never signs or funds the autonomous purchase: buyer and provider continue to use their isolated disposable Testnet wallets.
+
 ## Unicity primitives used
 
 - Testnet v2 agent identities and nametags
@@ -29,6 +31,7 @@ The UI exposes every transition and public network identifier in an audit timeli
 - Wallet API payment requests and status reconciliation
 - Testnet v2 self-mint and certified token transfers
 - `resumeOpenIntents()` recovery for possibly committed payments
+- Sphere Connect viewer identity with least-privilege `identity:read`
 
 ## Money-safety invariant
 
@@ -53,7 +56,7 @@ Open the displayed local URL. The default `0.02 UCT` budget permits the provider
 
 The demo depends on live Testnet services. If Market intent publication reports `Failed to fetch`, the run stops before ordering or payment; wait briefly and start a new run rather than treating the failed attempt as paid.
 
-No wallet extension, real token, paid server, database, or model API is required. Test UCT is self-minted through the official Testnet v2 token engine.
+No wallet extension, real token, paid server, database, or model API is required for the agent run. Sphere Connect is optional for reviewers and falls back to the official Sphere popup when the extension is unavailable. Test UCT is self-minted through the official Testnet v2 token engine.
 
 ## Validation
 
@@ -84,7 +87,7 @@ On 2026-07-28, the final post-refactor live run completed in approximately 47 se
 
 A second live run with a `0.005 UCT` budget rejected the `0.01 UCT` offer before any payment request or transfer.
 
-The local quality gate currently passes 35 tests across 13 files, strict lint, typecheck, secret scan, and production build. The same gate also passed from a clean temporary checkout. A small allowlisted local journal prevents a fresh payment after an interrupted settling run and offers recovery of only the original SDK intent.
+The local quality gate covers the autonomous flow, viewer-wallet lifecycle, strict lint, typecheck, secret scan, and production build. A small allowlisted local journal prevents a fresh payment after an interrupted settling run and offers recovery of only the original SDK intent.
 
 A controlled live reload during settlement restored the same order and payment-request IDs, disabled fresh purchasing, resumed the original open SDK intent, and stopped explicitly at `Needs reconciliation` when provider-side paid status remained unconfirmed. It did not initiate another payment.
 

@@ -1,8 +1,8 @@
 # Product status
 
 Updated: 2026-07-28
-Current state: RELEASED
-Current version: 0.1.0
+Current state: SUBMITTED — CORRECTIVE RELEASE IN PROGRESS
+Current version: 0.1.1 candidate
 
 ## Product summary
 
@@ -20,6 +20,7 @@ Current version: 0.1.0
 | 2026-07-28 | Treat XP as having zero guaranteed monetary value | No official conversion, TGE, or sale terms are published | Evidence-based constraint |
 | 2026-07-28 | Approve ScoutSettle direction, MVP, and non-goals in PRD 1.0 | User explicitly replied “批准PRD，按此开工” | zak |
 | 2026-07-28 | Approve acceptance baseline 1.0, technical plan, and implementation | User explicitly replied “批准基线和技术方案，开始实施” | zak |
+| 2026-07-28 | Add missing portal-compliance integration and branding | User asked the agent to fill the audited omissions | zak |
 
 ## Working assumptions
 
@@ -48,8 +49,9 @@ Current version: 0.1.0
 - [x] Forced nametag-collision and live mid-transfer reload safety evidence complete
 - [x] Public release explicitly authorized
 - [x] Public repository, CI, and GitHub Pages deployment live
-- [ ] Authenticated Sphere Developer Portal submission complete
+- [x] Authenticated Sphere Developer Portal submission complete
+- [ ] Corrective Sphere Connect/branding release deployed and reflected in the submitted project
 
 ## Next action
 
-Connect the user's Sphere wallet, confirm the portal's exact fields/deadline, and submit the released project.
+Deploy the corrective build, smoke-test Sphere Connect on the public origin, and add logo/banner/screenshot metadata to the submitted portal project.

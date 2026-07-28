@@ -1,7 +1,7 @@
 # ScoutSettle product requirements document
 
 Status: Approved
-Version: 1.0
+Version: 1.1
 Owner: zak
 Last updated: 2026-07-28
 
@@ -80,6 +80,7 @@ Certification or delivery is temporarily indeterminate. The client does not crea
 - Exact SDK version pinned; testnet configuration and public test key documented.
 - Automated unit/component tests plus a documented live Testnet v2 acceptance flow.
 - Public repository, public deployment, README, architecture explanation, and campaign submission copy.
+- Sphere Connect entry point for the reviewer's public identity using only `identity:read`, with silent resume where supported and correct wallet lifecycle handling.
 
 ### Should have
 
@@ -121,6 +122,7 @@ Certification or delivery is temporarily indeterminate. The client does not crea
 | FR-09 | Display an auditable end-to-end event timeline | Must | Allow reviewers to verify autonomy and network use |
 | FR-10 | Export a non-secret execution receipt | Should | Durable evidence for review |
 | FR-11 | Provide service health and actionable failures | Should | Reduce demo ambiguity and recovery time |
+| FR-12 | Connect the reviewer's Sphere identity with least privilege and handle identity/lock lifecycle events | Must | Satisfy portal integration and wallet-safety review criteria without changing agent payment authority |
 
 ## 9. Constraints and dependencies
 
@@ -147,4 +149,4 @@ No blocking product question remains other than approval of this direction, MVP,
 
 - Product direction approved by: zak
 - Date: 2026-07-28
-- Approved scope changes: None
+- Approved scope changes: 2026-07-28 portal-compliance patch adding identity-only Sphere Connect and project branding; user authorized the agent to fill the omissions.

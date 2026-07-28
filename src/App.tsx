@@ -12,12 +12,18 @@ import {
   RefreshCw,
   ShieldCheck,
   Sparkles,
+  Unplug,
   WalletCards,
 } from 'lucide-react';
 import { parseDecimalAmount } from './domain/amount';
 import { isRecoverableJournal, journalOrder, readRunJournal } from './domain/run-journal';
 import { downloadExecutionReceipt } from './infrastructure/evidence-download';
 import type { DependencyName, RuntimeView, ScoutSettleLiveRuntime } from './infrastructure/live-runtime';
+import {
+  initialSphereViewerState,
+  SphereViewerConnection,
+  type SphereViewerState,
+} from './infrastructure/sphere-connect';
 import { cities, type CityId } from './infrastructure/weather';
 
 const initialHealth: RuntimeView['health'] = {
@@ -64,6 +70,17 @@ function actorLabel(actor: RuntimeView['events'][number]['actor']): string {
   return { reviewer: 'Human goal', buyer: 'Buyer agent', provider: 'Provider agent', network: 'Unicity', weather: 'Weather API' }[actor];
 }
 
+function viewerLabel(viewer: SphereViewerState): string {
+  if (viewer.status === 'connecting') return 'Connecting…';
+  if (viewer.status === 'locked') return 'Wallet locked';
+  if (viewer.status === 'connected') {
+    if (viewer.identity?.nametag) return `@${viewer.identity.nametag.replace(/^@/, '')}`;
+    return shortId(viewer.identity?.directAddress ?? viewer.identity?.chainPubkey);
+  }
+  if (viewer.status === 'error') return 'Retry Sphere';
+  return 'Connect Sphere';
+}
+
 export function App() {
   const [cityId, setCityId] = useState<CityId>('singapore');
   const [budget, setBudget] = useState('0.02');
@@ -79,7 +96,9 @@ export function App() {
     };
   });
   const [inputError, setInputError] = useState<string>();
+  const [viewerWallet, setViewerWallet] = useState<SphereViewerState>(initialSphereViewerState);
   const runtimeRef = useRef<ScoutSettleLiveRuntime | undefined>(undefined);
+  const viewerWalletRef = useRef<SphereViewerConnection | undefined>(undefined);
 
   const budgetAtomic = useMemo(() => {
     try {
@@ -89,9 +108,23 @@ export function App() {
     }
   }, [budget]);
 
-  useEffect(() => () => {
-    void runtimeRef.current?.dispose();
+  useEffect(() => {
+    if (!viewerWalletRef.current) {
+      const connection = new SphereViewerConnection(setViewerWallet);
+      viewerWalletRef.current = connection;
+      void connection.autoConnect();
+    }
+    return () => {
+      void runtimeRef.current?.dispose();
+    };
   }, []);
+
+  async function toggleViewerWallet() {
+    const connection = viewerWalletRef.current;
+    if (!connection) return;
+    if (viewerWallet.status === 'connected') await connection.disconnect();
+    else if (viewerWallet.status === 'disconnected' || viewerWallet.status === 'error') await connection.connect();
+  }
 
   async function run(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -146,7 +179,20 @@ export function App() {
           <span className="brand-mark"><Sparkles size={18} /></span>
           ScoutSettle
         </a>
-        <div className="network-pill"><span /> Unicity Testnet v2</div>
+        <div className="header-actions">
+          <button
+            className={`sphere-pill sphere-${viewerWallet.status}`}
+            type="button"
+            onClick={() => void toggleViewerWallet()}
+            disabled={viewerWallet.status === 'connecting' || viewerWallet.status === 'locked'}
+            aria-label={viewerWallet.status === 'connected' ? `Disconnect Sphere wallet ${viewerLabel(viewerWallet)}` : viewerLabel(viewerWallet)}
+            title={viewerWallet.status === 'connected' ? 'Viewer identity only · click to disconnect' : viewerWallet.error}
+          >
+            {viewerWallet.status === 'connected' ? <Unplug size={14} /> : <WalletCards size={14} />}
+            <span aria-live="polite">{viewerLabel(viewerWallet)}</span>
+          </button>
+          <div className="network-pill"><span /> Unicity Testnet v2</div>
+        </div>
       </header>
 
       <section className="hero" id="top">
@@ -160,7 +206,9 @@ export function App() {
           <span><ShieldCheck size={17} /> Policy-bound</span>
           <span><Fingerprint size={17} /> Separate identities</span>
           <span><WalletCards size={17} /> Test tokens only</span>
+          <span><ShieldCheck size={17} /> Viewer wallet: identity only</span>
         </div>
+        {viewerWallet.error && <p className="wallet-error" role="alert">{viewerWallet.error}</p>}
       </section>
 
       <section className="workspace" aria-labelledby="workspace-title">

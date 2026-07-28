@@ -55,3 +55,7 @@
 - GitHub CI passed. The first Pages run raced repository enablement and failed at `configure-pages`; enabled Pages for Actions and reran successfully.
 - Verified the public page at `https://zackben1git.github.io/scoutsettle/` renders the complete reviewer UI. A full public-origin run later stopped safely before payment on a transient Market API fetch failure.
 - Advanced to RELEASED. Authenticated Sphere Developer Portal submission remains.
+- User completed the portal checklist and submitted project `6a687c95438e406d87097908`; the portal now shows review pending.
+- Audited the checked criteria against the released source and found three concrete gaps: no Sphere Connect, no wallet identity/lock lifecycle handling, and empty logo/banner metadata.
+- User authorized a bounded correction. Added official `autoConnect` with only `identity:read`, isolated it from autonomous agent wallets, and covered identity change, wallet lock/unlock, and disconnect behavior with tests.
+- Generated project-specific logo and banner assets and normalized them to 1024×1024 and 1920×640 for portal use.

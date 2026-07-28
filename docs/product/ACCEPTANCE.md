@@ -45,6 +45,7 @@ Then no second payment request, payment, weather fetch, or result record is crea
 | FR-09 | Audit timeline | receipt schema and UI smoke tests | reviewer inspected all ten final transitions | PASS |
 | FR-10 | Export receipt | Blob, filename, click, cleanup, schema, and redaction tests | browser button smoke passed; browser harness does not expose Blob download events | PASS |
 | FR-11 | Health and failures | timeout, malformed dependency, and UI smoke tests | five dependency labels visible; error paths are actionable | PASS |
+| FR-12 | Viewer Sphere Connect | identity-only permission and lifecycle adapter tests | extension/popup smoke after deployment | LOCAL PASS; PUBLIC CHECK PENDING |
 
 ## Boundary and failure cases
 
@@ -76,6 +77,7 @@ Then no second payment request, payment, weather fetch, or result record is crea
 | Security | No real seed, secret, or mainnet credential is shipped or exported | only official public Testnet v2 key in client | secret scan, schema and Blob tests | PASS |
 | Money safety | One order cannot initiate two payments | all concurrency/replay/recovery tests pass | automated suite plus one-transfer live runs | PASS |
 | Privacy | Export excludes mnemonic, private keys, full storage, and unrelated messages | allowlisted receipt schema only | schema and download tests | PASS |
+| Wallet least privilege | Viewer connection cannot request or initiate value movement | exactly `identity:read`; viewer state is not passed to the agent runtime | adapter test and source review | PASS locally |
 | Reproducibility | New checkout installs, checks, builds, and previews with documented commands | clean-environment verification | clean temporary checkout install, secret scan, 35 tests, lint, typecheck, and build passed; hosted CI waits for release | PASS locally |
 | Compatibility | Chromium desktop current version supports full flow | required; Safari/Firefox best effort | in-app Chromium acceptance record | PASS |
 | Cost | Core local and public demo use no paid service | $0 recurring mandatory cost | dependency/deployment config review | PASS |

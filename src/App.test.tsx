@@ -18,6 +18,8 @@ describe('App', () => {
     await user.clear(input);
     await user.type(input, '1e3');
     expect(screen.getByRole('button', { name: /Run autonomous purchase/ })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Connect Sphere' })).toBeEnabled();
+    expect(screen.getByText('Viewer wallet: identity only')).toBeVisible();
   });
 
   it('locks fresh payment and offers original-transfer recovery after reload', () => {
